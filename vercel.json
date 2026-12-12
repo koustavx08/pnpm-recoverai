@@ -8,23 +8,9 @@
       "devCommand": "pnpm dev",
       "installCommand": "pnpm install --no-frozen-lockfile",
       "outputDirectory": ".next"
-    },
-    "docs-site": {
-      "root": "docs-site",
-      "framework": "vitepress",
-      "buildCommand": "pnpm --dir .. exec vitepress build docs-site",
-      "devCommand": "pnpm docs:dev",
-      "installCommand": "pnpm install --no-frozen-lockfile",
-      "outputDirectory": ".vitepress/dist"
     }
   },
   "rewrites": [
-    {
-      "source": "/docs/(.*)",
-      "destination": {
-        "service": "docs-site"
-      }
-    },
     {
       "source": "/(.*)",
       "destination": {
