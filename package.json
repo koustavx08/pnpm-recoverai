@@ -31,7 +31,8 @@
     "evaluate:diagnosis": "tsx scripts/evaluate-diagnosis.ts",
     "evaluate:strategy": "tsx scripts/evaluate-strategy.ts",
     "evaluate:recovery": "tsx scripts/evaluate-recovery.ts",
-    "evaluate:pipeline": "tsx scripts/evaluate-pipeline.ts"
+    "evaluate:pipeline": "tsx scripts/evaluate-pipeline.ts",
+    "hackathon:demo": "tsx scripts/hackathon-demo.ts"
   },
   "devDependencies": {
     "@recoverai/agents": "workspace:*",
