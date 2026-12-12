@@ -12,6 +12,9 @@ import { authConfig } from "./auth.config";
  */
 export default NextAuth(authConfig).auth;
 
+// Vercel Services does not support Edge runtime; run middleware on Node.js.
+export const runtime = "nodejs";
+
 export const config = {
   matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };
