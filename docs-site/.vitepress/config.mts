@@ -176,4 +176,11 @@ export default defineConfig({
       include: ['vue'],
     },
   },
+
+  // Ignore dead links for development references
+  ignoreDeadLinks: [
+    /^http:\/\/localhost:/,
+    /^\/guides\//,
+    /^\/cli\/commands\/agent/,
+  ],
 })

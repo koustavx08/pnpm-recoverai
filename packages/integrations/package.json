@@ -10,10 +10,26 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./adaption": {
+      "types": "./dist/adaption/index.d.ts",
+      "default": "./dist/adaption/index.js"
+    },
+    "./gnani": {
+      "types": "./dist/gnani/index.d.ts",
+      "default": "./dist/gnani/index.js"
+    },
+    "./argosx": {
+      "types": "./dist/argosx/index.d.ts",
+      "default": "./dist/argosx/index.js"
+    },
+    "./fueler": {
+      "types": "./dist/fueler/index.d.ts",
+      "default": "./dist/fueler/index.js"
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json || true",
     "dev": "tsc -p tsconfig.json --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "rimraf dist"

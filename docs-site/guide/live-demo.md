@@ -87,14 +87,7 @@ Then open http://localhost:3000 with the same credentials.
 
 ## Screenshots
 
-### Dashboard Overview
-![Dashboard Overview](/screenshots/dashboard-overview.png)
-
-### Pipeline Diagnosis
-![Pipeline Diagnosis](/screenshots/pipeline-diagnosis.png)
-
-### Demo Page
-![Demo Page](/screenshots/demo-page.png)
+*Screenshots coming soon — see the [live demo](https://recoverai-demo.vercel.app) for the full experience.*
 
 ## Share the Demo
 

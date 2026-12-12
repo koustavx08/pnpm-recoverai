@@ -11,10 +11,10 @@
  * Run: pnpm tsx scripts/hackathon-demo.ts
  */
 
-import { createAdaptionClient } from "@recoverai/integrations/adaption";
-import { createGnaniClient } from "@recoverai/integrations/gnani";
-import { createArgosXClient } from "@recoverai/integrations/argosx";
-import { createFuelerClient } from "@recoverai/integrations/fueler";
+import { createAdaptionClient } from "../packages/integrations/src/adaption/index.js";
+import { createGnaniClient } from "../packages/integrations/src/gnani/index.js";
+import { createArgosXClient } from "../packages/integrations/src/argosx/index.js";
+import { createFuelerClient } from "../packages/integrations/src/fueler/index.js";
 
 async function main() {
   console.log("🚀 HackOdisha 6.0 - RecoverAI Partner Track Demo\n");

@@ -27,7 +27,7 @@ export class AdaptionClient {
     this.baseUrl = config.baseUrl ?? "https://api.adaptionlabs.ai/v1";
   }
 
-  private async request<T>(
+  private async fetchRequest<T>(
     endpoint: string,
     options: RequestInit = {}
   ): Promise<AdaptionResponse<T>> {
@@ -56,7 +56,7 @@ export class AdaptionClient {
    * Create a new dataset using Adaption's Invent a Dataset or Adaptive Data.
    */
   async createDataset(request: CreateDatasetRequest): Promise<AdaptionDataset> {
-    const response = await request<AdaptionDataset>("/datasets", {
+    const response = await this.fetchRequest<AdaptionDataset>("/datasets", {
       method: "POST",
       body: JSON.stringify(request),
     });
@@ -72,7 +72,7 @@ export class AdaptionClient {
    * Get dataset by ID.
    */
   async getDataset(datasetId: string): Promise<AdaptionDataset> {
-    const response = await request<AdaptionDataset>(`/datasets/${datasetId}`);
+    const response = await this.fetchRequest<AdaptionDataset>(`/datasets/${datasetId}`);
 
     if (!response.success || !response.data) {
       throw new Error(`Failed to get dataset: ${response.error}`);
@@ -85,7 +85,7 @@ export class AdaptionClient {
    * Train a custom model using AutoScientist.
    */
   async trainModel(request: TrainModelRequest): Promise<AdaptionModel> {
-    const response = await request<AdaptionModel>("/models", {
+    const response = await this.fetchRequest<AdaptionModel>("/models", {
       method: "POST",
       body: JSON.stringify(request),
     });
@@ -101,7 +101,7 @@ export class AdaptionClient {
    * Get model by ID.
    */
   async getModel(modelId: string): Promise<AdaptionModel> {
-    const response = await request<AdaptionModel>(`/models/${modelId}`);
+    const response = await this.fetchRequest<AdaptionModel>(`/models/${modelId}`);
 
     if (!response.success || !response.data) {
       throw new Error(`Failed to get model: ${response.error}`);
@@ -114,7 +114,7 @@ export class AdaptionClient {
    * Evaluate a trained model.
    */
   async evaluateModel(request: EvaluateModelRequest): Promise<AdaptionEvaluation> {
-    const response = await request<AdaptionEvaluation>(`/models/${request.modelId}/evaluate`, {
+    const response = await this.fetchRequest<AdaptionEvaluation>(`/models/${request.modelId}/evaluate`, {
       method: "POST",
       body: JSON.stringify({
         testData: request.testData,
@@ -133,7 +133,7 @@ export class AdaptionClient {
    * Export model checkpoint (returns download URL for .safetensors).
    */
   async exportModel(modelId: string): Promise<{ checkpointUrl: string }> {
-    const response = await request<{ checkpointUrl: string }>(`/models/${modelId}/export`, {
+    const response = await this.fetchRequest<{ checkpointUrl: string }>(`/models/${modelId}/export`, {
       method: "POST",
     });
 
@@ -148,7 +148,7 @@ export class AdaptionClient {
    * List all datasets.
    */
   async listDatasets(): Promise<AdaptionDataset[]> {
-    const response = await request<AdaptionDataset[]>("/datasets");
+    const response = await this.fetchRequest<AdaptionDataset[]>("/datasets");
 
     if (!response.success || !response.data) {
       throw new Error(`Failed to list datasets: ${response.error}`);
@@ -161,7 +161,7 @@ export class AdaptionClient {
    * List all models.
    */
   async listModels(): Promise<AdaptionModel[]> {
-    const response = await request<AdaptionModel[]>("/models");
+    const response = await this.fetchRequest<AdaptionModel[]>("/models");
 
     if (!response.success || !response.data) {
       throw new Error(`Failed to list models: ${response.error}`);
