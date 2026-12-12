@@ -12,7 +12,7 @@
     "docs-site": {
       "root": "docs-site",
       "framework": "vitepress",
-      "buildCommand": "pnpm exec vitepress build",
+      "buildCommand": "npx vitepress build",
       "devCommand": "pnpm docs:dev",
       "installCommand": "pnpm install --no-frozen-lockfile",
       "outputDirectory": ".vitepress/dist"
