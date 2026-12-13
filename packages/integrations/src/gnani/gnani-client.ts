@@ -54,7 +54,10 @@ export class GnaniClient {
       headers,
     });
 
-    const data = await response.json().catch(() => ({}));
+    const data = (await response.json().catch(() => ({}))) as {
+      error?: string;
+      detail?: string;
+    };
 
     if (!response.ok) {
       return {
@@ -93,7 +96,10 @@ export class GnaniClient {
     });
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
+      const error = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        detail?: string;
+      };
       throw new Error(`TTS synthesis failed: ${error.error ?? error.detail ?? response.statusText}`);
     }
 
@@ -261,11 +267,20 @@ export class GnaniClient {
     });
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
+      const error = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        detail?: string;
+      };
       throw new Error(`STT transcription failed: ${error.error ?? error.detail ?? response.statusText}`);
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as {
+      transcript?: string;
+      text?: string;
+      language?: string;
+      confidence?: number;
+      segments?: readonly { readonly text: string; readonly startMs: number; readonly endMs: number; readonly speaker?: string }[];
+    };
     return {
       transcript: data.transcript ?? data.text ?? "",
       language: data.language,
@@ -300,11 +315,14 @@ export class GnaniClient {
     });
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
+      const error = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        detail?: string;
+      };
       throw new Error(`Batch transcription failed: ${error.error ?? error.detail ?? response.statusText}`);
     }
 
-    return response.json();
+    return (await response.json()) as { jobId: string };
   }
 
   /**
@@ -318,11 +336,14 @@ export class GnaniClient {
     });
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
+      const error = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        detail?: string;
+      };
       throw new Error(`Failed to get batch job: ${error.error ?? error.detail ?? response.statusText}`);
     }
 
-    return response.json();
+    return (await response.json()) as { status: string; results?: STTResponse[] };
   }
 
   // ========== VOICE AGENTS ==========

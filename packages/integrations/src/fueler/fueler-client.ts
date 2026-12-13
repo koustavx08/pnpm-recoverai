@@ -51,7 +51,10 @@ export class FuelerClient {
       headers,
     });
 
-    const data = await response.json().catch(() => ({}));
+    const data = (await response.json().catch(() => ({}))) as {
+      error?: string;
+      detail?: string;
+    };
 
     if (!response.ok) {
       return {

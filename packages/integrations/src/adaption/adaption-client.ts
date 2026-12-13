@@ -40,7 +40,9 @@ export class AdaptionClient {
       },
     });
 
-    const data = await response.json().catch(() => ({}));
+    const data = (await response.json().catch(() => ({}))) as {
+      error?: string;
+    };
 
     if (!response.ok) {
       return {

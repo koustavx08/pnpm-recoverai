@@ -52,7 +52,10 @@ export class ArgosXClient {
       headers,
     });
 
-    const data = await response.json().catch(() => ({}));
+    const data = (await response.json().catch(() => ({}))) as {
+      error?: string;
+      detail?: string;
+    };
 
     if (!response.ok) {
       return {
@@ -134,7 +137,7 @@ export class ArgosXClient {
     while (Date.now() - startTime < timeoutMs) {
       const result = await this.getScanResult(scan.cycleId);
 
-      if (result.status === "completed" || result.status === "failed") {
+      if (result.verdict) {
         return result;
       }
 
