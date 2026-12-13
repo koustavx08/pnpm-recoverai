@@ -10,7 +10,7 @@
 
 It ships as a CLI (`npx recoverai`) and a Next.js merchant dashboard on top of a TypeScript monorepo.
 
-**Live demo:** [recoverai-demo.vercel.app](https://recoverai-demo.vercel.app) — sign in as `aurora@recoverai.dev` / `recoverai-demo`. It runs on sample data, with simulated recovery only and no AI key; its database resets whenever Vercel starts a new server instance.
+**Live demo:** [pnpm-recoverai.vercel.app](https://pnpm-recoverai.vercel.app/) — sign in as `aurora@recoverai.dev` / `recoverai-demo`. It runs on sample data, with simulated recovery only and no AI key; its database resets whenever Vercel starts a new server instance.
 
 ---
 
